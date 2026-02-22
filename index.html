@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>로고 디자인 자동 견적 (Tech Aurora)</title>
+    <link rel="stylesheet" as="style" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        :root {
+            /* 테크 오로라 테마 변수 */
+            --bg-color: #050505;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-sub: #a0a0a0;
+            --accent-color: #00f2ff; /* Cyan Neon */
+            --primary-gradient: linear-gradient(135deg, #7928ca, #ff0080); /* Purple to Pink */
+            --metallic-gradient: linear-gradient(135deg, #e0e0e0 0%, #909090 50%, #ffffff 100%); /* Silver Metal */
+            --glow-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+
+        body {
+            font-family: "Pretendard", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 오로라 배경 애니메이션 */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: #000;
+            overflow: hidden;
+        }
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .blob-1 {
+            top: -10%; left: -10%; width: 50vw; height: 50vw;
+            background: #7928ca;
+            animation-duration: 15s;
+        }
+        .blob-2 {
+            bottom: -10%; right: -10%; width: 60vw; height: 60vw;
+            background: #ff0080;
+            animation-duration: 12s;
+            animation-delay: -5s;
+        }
+        .blob-3 {
+            top: 40%; left: 40%; width: 40vw; height: 40vw;
+            background: #00f2ff;
+            opacity: 0.4;
+            animation-duration: 18s;
+            animation-delay: -2s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+            margin: 40px 20px;
+            padding: 60px 40px;
+            box-sizing: border-box;
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        header h1 { 
+            font-size: 42px; 
+            font-weight: 800; 
+            margin: 0; 
+            background: linear-gradient(to right, #fff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+        header p { 
+            margin: 15px 0 0; 
+            font-size: 16px; 
+            color: var(--text-sub); 
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 40px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+        }
+        .form-label::before {
+            content: '';
+            display: inline-block;
+            width: 4px; height: 18px;
+            background: var(--accent-color);
+            margin-right: 10px;
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border-radius: 12px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.1);
+        }
+        .form-select option {
+            background-color: #1a1a1a;
+            color: white;
+        }
+
+        /* 체크박스 카드 (테크 스타일) */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .checkbox-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .checkbox-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        .checkbox-card.checked {
+            background: rgba(0, 242, 255, 0.1);
+            border-color: var(--accent-color);
+            box-shadow: inset 0 0 20px rgba(0, 242, 255, 0.1);
+        }
+        
+        .checkbox-row { display: flex; align-items: center; z-index: 1; position: relative; }
+        .checkbox-row input { display: none; }
+        
+        /* 메탈릭 아이콘 효과 */
+        .checkbox-icon {
+            font-size: 24px;
+            margin-right: 12px;
+            background: var(--metallic-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 2px rgba(255,255,255,0.3));
+        }
+        .checkbox-text { font-size: 16px; font-weight: 500; }
+
+        /* 견적 박스 (하단 고정) */
+        .quote-box {
+            position: sticky;
+            bottom: 20px;
+            background: rgba(20, 20, 20, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            margin-top: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            z-index: 100;
+        }
+
+        .quote-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: var(--text-sub);
+        }
+        .quote-row span:last-child {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .quote-total {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .total-price { 
+            font-size: 32px; 
+            font-weight: 800; 
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(121, 40, 202, 0.3);
+        }
+
+        /* 전송 버튼 (네온 글로우) */
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            margin-top: 20px;
+            background: var(--text-main);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+        .btn-submit:hover {
+            background: var(--accent-color);
+            box-shadow: 0 0 30px var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .app-footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 13px;
+            color: var(--text-sub);
+            opacity: 0.6;
+        }
+
+        /* 모달 */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 9999; display: none;
+            align-items: center; justify-content: center;
+        }
+        .modal-overlay.visible { display: flex; animation: fadeIn 0.3s; }
+        .modal-box {
+            background: #1a1a1a; padding: 40px; 
+            border-radius: 24px; width: 90%; max-width: 380px; text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 50px rgba(0, 242, 255, 0.1);
+        }
+        .modal-btn {
+            background: var(--primary-gradient); color: #fff; border: none; 
+            padding: 15px; width: 100%; border-radius: 12px; 
+            font-weight: 700; cursor: pointer; margin-top: 25px;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* 색상 픽커 커스텀 */
+        input[type="color"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: none;
+            border: none;
+            padding: 0;
+            overflow: hidden;
+        }
+        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        input[type="color"]::-webkit-color-swatch {
+            border: 2px solid var(--text-main);
+            border-radius: 50%;
+        }
+
+        @media (max-width: 768px) {
+            .container { margin: 0; border-radius: 0; border: none; background: transparent; box-shadow: none; }
+            .checkbox-group { grid-template-columns: 1fr; }
+            header h1 { font-size: 32px; }
+            .quote-box { position: static; margin-top: 40px; background: rgba(20,20,20,0.8); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="aurora-bg">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+</div>
+
+<div class="container">
+    <header>
+        <h1 id="siteTitle">AI LOGO ESTIMATE</h1>
+        <p id="siteDesc">미래지향적 브랜드 디자인을 위한 자동 견적 시스템</p>
+    </header>
+
+    <div id="quoteForm">
+        <div class="form-group">
+            <label class="form-label" id="lblName">01. 의뢰인 정보 (Client)</label>
+            <input type="text" id="name" class="form-input" placeholder="성함 또는 업체명을 입력하세요" oninput="calculateTotal()">
+        </div>
+        <div class="form-group">
+            <label class="form-label" id="lblIndustry">02. 업종 (Industry)</label>
+            <input type="text" id="industry" class="form-input" placeholder="예: AI, SaaS, 블록체인 등">
+        </div>
+        <div class="form-group">
+           <label class="form-label" id="lblCoreMessage">03. 핵심 가치 (Core Value)</label>
+            <input type="text" id="coreMessage" class="form-input" placeholder="브랜드가 추구하는 혁신 가치">
+        </div>
+         <div class="form-group">
+            <label class="form-label" id="lblStyle">04. 선호 스타일 (Style)</label>
+            <input type="text" id="style" class="form-input" placeholder="원하는 디자인 스타일">
+        </div>
+        
+        <!-- 색상 픽커 추가 -->
+        <div class="form-group">
+            <label class="form-label">05. 브랜드 컬러 (Color)</label>
+            <div style="display:flex; align-items:center; gap:20px; padding:10px 0;">
+                <input type="color" id="brandColor" value="#00f2ff" oninput="updateBrandColor(this.value)" style="width:50px; height:50px; cursor:pointer;">
+                <div>
+                    <span style="font-weight:600; font-size:16px; color:var(--text-main);">테마 색상 변경</span>
+                    <span style="font-size:13px; color:var(--text-sub); display:block; margin-top:4px;">클릭하여 포인트 색상을 변경하세요</span>
+                </div>
+            </div>
+        </div>
+
+         <div class="form-group">
+            <label class="form-label" id="lblMedia">06. 사용 매체 (Media)</label>
+            <div class="checkbox-group">
+                <label class="checkbox-card" onclick="toggleCheckbox(this, event)">
+                    <div class="checkbox-row">
+                        <span class="checkbox-icon">💻</span>
+                        <span class="checkbox-text">디지털 (웹사이트/앱)</span>
+                        <input type="checkbox" id="media1" onchange="calculateTotal()">
+                    </div>
+                </label>
+                <label class="checkbox-card" onclick="toggleCheckbox(this, event)">
+                    <div class="checkbox-row">
+                        <span class="checkbox-icon">🖨️</span>
+                        <span class="checkbox-text">인쇄물 (명함/간판)</span>
+                        <input type="checkbox" id="media2" onchange="calculateTotal()">
+                    </div>
+                </label>
+            </div>
+
+        </div>
+        <div class="form-group">
+            <label class="form-label" id="lblLevel">07. 로고 타입 (Type)</label>
+            <select id="level" class="form-select" onchange="calculateTotal()">
+                <option value="" selected disabled hidden>선택해주세요</option>
+                <option value="LEVEL1" id="level1Name">TYPE A. 텍스트형 (Wordmark)</option>
+                <option value="LEVEL2" id="level2Name">TYPE B. 심볼형 (Symbol)</option>
+               <option value="LEVEL3" id="level3Name">TYPE C. 엠블럼형 (Emblem)</option>
+            </select>
+        </div>
+       <div class="form-group">
+            <label class="form-label" id="lblFileFormat">08. 파일 포맷 (Format)</label>
+            <div class="checkbox-group">
+                <span id="fileFormatHelpText" style="font-size:13px; color:var(--text-sub); display:block; margin-bottom:10px;">* 최대 2개까지 선택 가능</span>
+
+                <label class="checkbox-card" onclick="toggleCheckbox(this, event)">
+                    <div class="checkbox-row">
+                        <span class="checkbox-icon">🖼️</span>
+                        <span class="checkbox-text" id="fileFormatJpg">JPG (이미지)</span>
+                        <input type="checkbox" id="fileFormat1" value="JPG" onchange="calculateTotal(); checkMaxFileFormat(this)">
+                    </div>
+                </label>
+                <label class="checkbox-card" onclick="toggleCheckbox(this, event)">
+                    <div class="checkbox-row">
+                        <span class="checkbox-icon">⬜</span>
+                        <span class="checkbox-text" id="fileFormatPng">PNG (투명 배경)</span>
+                        <input type="checkbox" id="fileFormat2"  value="PNG" onchange="calculateTotal(); checkMaxFileFormat(this)">
+                    </div>
+                </label>
+                <label class="checkbox-card" onclick="toggleCheckbox(this, event)">
+                    <div class="checkbox-row">
+                        <span class="checkbox-icon">✒️</span>
+                        <span class="checkbox-text" id="fileFormatAi">AI (원본 소스)</span>
+                        <input type="checkbox" id="fileFormat3" value="AI" onchange="calculateTotal(); checkMaxFileFormat(this)">
+                    </div>
+                </label>
+                <label class="checkbox-card" onclick="toggleCheckbox(this, event)">
+                    <div class="checkbox-row">
+                        <span class="checkbox-icon">🕸️</span>
+                        <span class="checkbox-text" id="fileFormatSvg">SVG (웹 벡터)</span>
+                        <input type="checkbox" id="fileFormat4" value="SVG" onchange="calculateTotal(); checkMaxFileFormat(this)">
+                    </div>
+                </label>
+            </div>
+       </div>
+        
+        <div class="form-group">
+            <label class="form-label" id="lblConcepts">09. 시안 개수 (Concepts)</label>
+            <input type="number" id="concepts" class="form-input" value="2" min="1" oninput="calculateTotal()">
+            <div id="conceptMsg" style="font-size:13px; margin-top:8px; font-weight:600; color:var(--accent-color);"></div>
+            <span id="conceptHelpText" style="font-size:13px; color:var(--text-sub); display:block; margin-top:4px;">* 기본 제공: 2개</span>
+        </div>
+        <div class="form-group">
+            <label class="form-label" id="lblOpts">10. 추가 옵션 (Options)</label>
+            <div class="checkbox-group">
+                <label class="checkbox-card" onclick="toggleCheckbox(this, event)">
+                    <div class="checkbox-row">
+                        <span class="checkbox-icon">💾</span>
+                        <span class="checkbox-text" id="opt1Name">원본 파일 제공</span>
+                        <input type="checkbox" id="opt1" onchange="calculateTotal()">
+                    </div>
+                </label>
+                <label class="checkbox-card" onclick="toggleCheckbox(this, event)">
+                    <div class="checkbox-row">
+                        <span class="checkbox-icon">💳</span>
+                        <span class="checkbox-text" id="opt2Name">명함 디자인 추가</span>
+                        <input type="checkbox" id="opt2" onchange="calculateTotal()">
+                    </div>
+                </label>
+                <label class="checkbox-card" onclick="toggleCheckbox(this, event)">
+                    <div class="checkbox-row">
+                        <span class="checkbox-icon">📖</span>
+                        <span class="checkbox-text" id="opt3Name">브랜드 가이드북</span>
+                        <input type="checkbox" id="opt3" onchange="calculateTotal()">
+                    </div>
+                </label>
+                <label class="checkbox-card" onclick="toggleCheckbox(this, event)">
+                    <div class="checkbox-row">
+                        <span class="checkbox-icon">📱</span>
+                        <span class="checkbox-text" id="opt4Name">SNS 프로필 키트</span>
+                        <input type="checkbox" id="opt4" onchange="calculateTotal()">
+                    </div>
+                </label>
+                <label class="checkbox-card" onclick="toggleCheckbox(this, event)">
+                    <div class="checkbox-row">
+                        <span class="checkbox-icon">🚀</span>
+                        <span class="checkbox-text" id="opt5Name">급행 작업 (Priority)</span>
+                        <input type="checkbox" id="opt5" onchange="calculateTotal()">
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <div class="quote-box">
+            <div class="quote-row">
+                <span>의뢰인</span>
+                <span id="quoteNameDisplay">(Unknown)</span>
+            </div>
+            <div class="quote-row">
+                <span>기본 작업비</span>
+                <span id="basePriceDisplay">0</span>
+            </div>
+            <div class="quote-row">
+                <span>시안 추가금</span>
+                <span id="conceptPriceDisplay">0</span>
+            </div>
+            <div class="quote-row" id="opt1Row">
+                <span id="opt1QuoteName">원본 파일</span>
+                <span id="opt1PriceDisplay">0</span>
+            </div>
+            <div class="quote-row" id="opt2Row">
+                <span id="opt2QuoteName">명함 디자인</span>
+                <span id="opt2PriceDisplay">0</span>
+            </div>
+            <div class="quote-row" id="opt3Row">
+                <span id="opt3QuoteName">브랜드 가이드</span>
+                <span id="opt3PriceDisplay">0</span>
+            </div>
+            <div class="quote-row" id="opt4Row">
+                <span id="opt4QuoteName">SNS 키트</span>
+                <span id="opt4PriceDisplay">0</span>
+            </div>
+            <div class="quote-row" id="opt5Row" style="display:none; color:var(--accent-color);">
+                <span id="opt5QuoteName">급행료</span>
+                <span id="opt5PriceDisplay">0</span>
+            </div>
+            <div class="quote-total">
+                <span>총 예상 견적</span>
+                <span class="total-price" id="totalPrice">0</span>
+            </div>
+            
+            <button type="button" class="btn-submit" onclick="copyResult()">견적서 전송하기</button>
+        </div>
+    </div>
+
+    <div class="app-footer">
+        &copy; 2026. Tech Aurora Design. All rights reserved.
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="resultModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3 style="margin:0 0 15px; color:var(--text-main);">복사 완료</h3>
+        <p style="font-size:15px; color:var(--text-sub); line-height: 1.6;">
+            견적 내용이 클립보드에 복사되었습니다.<br>
+            상담 채팅창에 <strong>붙여넣기(Ctrl+V)</strong> 해주세요.
+        </p>
+        <button class="modal-btn" onclick="window.open('https://kmong.com'); document.getElementById('resultModal').classList.remove('visible')">확인 (이동하기)</button>
+    </div>
+</div>
+
+<script>
+    // 💰 [가격표] 구글 시트를 사용하지 않을 경우, 여기를 직접 수정하세요.
+    let PRICES = {
+        LEVEL1_PRICE: 150000,
+        LEVEL2_PRICE: 300000,
+        LEVEL3_PRICE: 500000,
+        CONCEPT_UNIT_PRICE: 50000,
+        BASIC_CONCEPTS: 2,
+        OPT1_PRICE: 50000,
+        OPT2_PRICE: 80000,
+        OPT3_PRICE: 150000,
+        OPT4_PRICE: 70000,
+        OPT5_PRICE_PERCENT: 30,
+        SITE_THEME: "1", // 1:AURORA, 2:NEON, 3:CYBER
+        SITE_TITLE: "로고 디자인 자동 견적",
+        SITE_DESC: "원하시는 로고 스타일과 옵션을 선택하시면 실시간으로 견적이 계산됩니다.",
+        LBL_NAME: "Q. 성함 또는 업체명",
+        LBL_INDUSTRY: "Q. 로고가 사용될 업종은 무엇인가요?",
+         LBL_CORE_MESSAGE: "Q. 로고 디자인에 담고 싶은 브랜드 핵심 메시지는 무엇인가요?",
+        LBL_STYLE: "Q. 어떤 스타일의 로고가 귀사의 브랜드에 어울리나요?",
+        LBL_MEDIA: "Q. 로고를 주로 어떤 매체에 사용하실 계획인가요?",
+         LBL_FILE_FORMAT: "Q. 어떤 파일 형태로 로고를 제공받고 싶으신가요?",
+        LBL_LEVEL: "Q. 원하시는 로고 타입을 선택해주세요.",
+        LBL_CONCEPTS: "Q. 최초 제공받을 시안 개수를 선택해주세요.",
+       LBL_OPTS: "Q. 추가 옵션을 선택해주세요.",
+        LEVEL1_NAME: "TYPE A. 텍스트형 (Wordmark)",
+        LEVEL2_NAME: "TYPE B. 심볼형 (Symbol)",
+        LEVEL3_NAME: "TYPE C. 엠블럼형 (Emblem)",
+       OPT1_NAME: "원본 파일 제공 (AI/EPS)",
+         FILE_FORMAT_JPG: "JPG (이미지)",
+        FILE_FORMAT_PNG: "PNG (투명 배경)",
+        FILE_FORMAT_AI: "AI (원본 소스)",
+        FILE_FORMAT_SVG: "SVG (웹 벡터)",
+
+        OPT2_NAME: "명함 디자인 추가",
+        OPT3_NAME: "브랜드 가이드북",
+        OPT4_NAME: "SNS 프로필 키트",
+        OPT5_NAME: "급행 작업 (Priority)"
+   };
+
+    // ☁️ [구글 시트 연동]
+    const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRXDucMGnkB_t0RcNi5UuYupnolxxHIuj7be5yZsLXpYztLVFCbf_6bAmt8uHMS55QqQT4Ga1fmJ8mE/pub?gid=0&single=true&output=csv";
+
+    // ☁️ [견적 저장용]
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyttwzAwBN_slgLMBE8KZh6y_Iozxvmfie8CC28M68WEgV2dVaidlr3IBgoiynPtB8/exec";
+
+    async function loadDataFromSheet() {
+        if (!SHEET_URL) {
+            updateUITexts();
+            return;
+        }
+        try {
+            const response = await fetch(`${SHEET_URL}?t=${new Date().getTime()}`, { cache: 'no-store' });
+            const text = await response.text();
+            if (text.includes("<html")) return;
+            const rows = text.split('\n');
+            rows.forEach(row => {
+                const parts = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                if (parts.length < 2) return;
+                const key = parts[0].trim().replace(/^"|"$/g, '');
+                let value = parts[1].trim().replace(/^"|"$/g, '').replace(/""/g, '"');
+                if (PRICES[key] !== undefined) {
+                    if (typeof PRICES[key] === 'number') {
+                        const num = parseInt(value.replace(/[^0-9]/g, ''));
+                        if (!isNaN(num)) PRICES[key] = num;
+                    } else {
+                        PRICES[key] = value;
+                    }
+                }
+            });
+            updateUITexts();
+            calculateTotal();
+        } catch (e) {
+            updateUITexts();
+        }
+    }
+
+    function updateUITexts() {
+        document.getElementById('siteTitle').innerText = PRICES.SITE_TITLE;
+        document.getElementById('siteDesc').innerText = PRICES.SITE_DESC;
+        document.title = PRICES.SITE_TITLE;
+        document.getElementById('lblName').innerText = PRICES.LBL_NAME;
+        document.getElementById('lblIndustry').innerText = PRICES.LBL_INDUSTRY;
+        document.getElementById('lblCoreMessage').innerText = PRICES.LBL_CORE_MESSAGE;
+        document.getElementById('lblStyle').innerText = PRICES.LBL_STYLE;
+        document.getElementById('lblMedia').innerText = PRICES.LBL_MEDIA;
+        document.getElementById('lblLevel').innerText = PRICES.LBL_LEVEL;
+        document.getElementById('lblConcepts').innerText = PRICES.LBL_CONCEPTS;
+        document.getElementById('lblOpts').innerText = PRICES.LBL_OPTS;
+        document.getElementById('lblFileFormat').innerText =  PRICES.LBL_FILE_FORMAT;
+        document.getElementById('level1Name').innerText = PRICES.LEVEL1_NAME;
+        document.getElementById('level2Name').innerText = PRICES.LEVEL2_NAME;
+        document.getElementById('level3Name').innerText = PRICES.LEVEL3_NAME;
+        document.getElementById('fileFormatJpg').innerText = PRICES.FILE_FORMAT_JPG;
+        document.getElementById('fileFormatPng').innerText = PRICES.FILE_FORMAT_PNG;
+        document.getElementById('fileFormatAi').innerText = PRICES.FILE_FORMAT_AI;
+        document.getElementById('fileFormatSvg').innerText = PRICES.FILE_FORMAT_SVG;
+        document.getElementById('opt1Name').innerText = `${PRICES.OPT1_NAME} (+${PRICES.OPT1_PRICE.toLocaleString()}원)`;
+        document.getElementById('opt2Name').innerText = `${PRICES.OPT2_NAME} (+${PRICES.OPT2_PRICE.toLocaleString()}원)`;
+        document.getElementById('opt3Name').innerText = `${PRICES.OPT3_NAME} (+${PRICES.OPT3_PRICE.toLocaleString()}원)`;
+        document.getElementById('opt4Name').innerText = `${PRICES.OPT4_NAME} (+${PRICES.OPT4_PRICE.toLocaleString()}원)`;
+        document.getElementById('opt5Name').innerText = `${PRICES.OPT5_NAME}`;
+        document.getElementById('opt1QuoteName').innerText = PRICES.OPT1_NAME.split('(')[0].trim();
+        document.getElementById('opt2QuoteName').innerText = PRICES.OPT2_NAME.split('(')[0].trim();
+        document.getElementById('opt3QuoteName').innerText = PRICES.OPT3_NAME.split('(')[0].trim();
+        document.getElementById('opt4QuoteName').innerText = PRICES.OPT4_NAME.split('(')[0].trim();
+        document.getElementById('opt5QuoteName').innerText = PRICES.OPT5_NAME.split('(')[0].trim();
+
+        // 테마 적용 (시트에서 SITE_THEME 값을 가져와 적용)
+        if (PRICES.SITE_THEME) applyTheme(PRICES.SITE_THEME);
+    }
+
+    function calculateTotal() {
+        const level = document.getElementById('level').value;
+        if (!level) {
+            ['basePriceDisplay', 'conceptPriceDisplay', 'opt1PriceDisplay', 'opt2PriceDisplay', 'opt3PriceDisplay', 'opt4PriceDisplay', 'totalPrice'].forEach(id => {
+                document.getElementById(id).innerText = '0';
+            });
+            document.getElementById('opt5Row').style.display = 'none';
+            return;
+        }
+        const concepts = parseInt(document.getElementById('concepts').value) || 0;
+        const name = document.getElementById('name').value;
+        document.getElementById('quoteNameDisplay').innerText = name || '(Unknown)';
+        let basePrice = PRICES[`${level}_PRICE`] || 0;
+        document.getElementById('basePriceDisplay').innerText = basePrice.toLocaleString();
+        const diffConcepts = concepts - PRICES.BASIC_CONCEPTS;
+        let conceptCost = 0;
+        if (diffConcepts > 0) {
+            conceptCost = diffConcepts * PRICES.CONCEPT_UNIT_PRICE;
+            document.getElementById('conceptPriceDisplay').innerText = `+${conceptCost.toLocaleString()}`;
+            document.getElementById('conceptPriceDisplay').style.color = 'var(--accent-color)';
+            document.getElementById('conceptMsg').innerHTML = `<span style='color:var(--accent-color);'>⚠️ +${diffConcepts}개 추가</span>`;
+        } else {
+            document.getElementById('conceptPriceDisplay').innerText = '0';
+            document.getElementById('conceptPriceDisplay').style.color = 'var(--text-sub)';
+            document.getElementById('conceptMsg').innerHTML = `<span style='color:var(--text-main);'>✅ 기본 제공</span>`;
+        }
+        document.getElementById('conceptHelpText').innerText = `* 기본 ${PRICES.BASIC_CONCEPTS}개 제공 / 추가 시 개당 ${PRICES.CONCEPT_UNIT_PRICE.toLocaleString()}원`;
+        let optionsCost = 0;
+        for (let i = 1; i <= 4; i++) {
+            const isChecked = document.getElementById(`opt${i}`).checked;
+            const price = isChecked ? PRICES[`OPT${i}_PRICE`] : 0;
+            optionsCost += price;
+            document.getElementById(`opt${i}PriceDisplay`).innerText = `${price.toLocaleString()}`;
+            document.getElementById(`opt${i}Row`).style.display = isChecked ? 'flex' : 'none';
+        }
+        let subTotal = basePrice + conceptCost + optionsCost;
+        let expressFee = 0;
+        const isExpress = document.getElementById('opt5').checked;
+        if (isExpress) {
+            expressFee = Math.round(subTotal * (PRICES.OPT5_PRICE_PERCENT / 100));
+            document.getElementById('opt5Row').style.display = 'flex';
+            document.getElementById('opt5PriceDisplay').innerText = `+${expressFee.toLocaleString()}`;
+        } else {
+            document.getElementById('opt5Row').style.display = 'none';
+        }
+        let finalTotal = subTotal + expressFee;
+        
+        document.getElementById('totalPrice').innerText = finalTotal.toLocaleString();
+    }
+
+    // 체크박스 카드 클릭 시 체크박스 토글 및 스타일 적용
+    function toggleCheckbox(card, event) {
+        const checkbox = card.querySelector('input[type="checkbox"]');
+        if (event.target !== checkbox) {
+            checkbox.checked = !checkbox.checked;
+            checkbox.dispatchEvent(new Event('change'));
+        }
+        if (checkbox.checked) {
+            card.classList.add('checked');
+        } else {
+            card.classList.remove('checked');
+        }
+    }
+
+    function checkMaxFileFormat(checkbox) {
+        let checkedCount = document.querySelectorAll('input[type="checkbox"][id^="fileFormat"]:checked').length;
+        if (checkedCount > 2) {
+            alert('파일 형식은 최대 2개까지만 선택할 수 있습니다.');
+            checkbox.checked = false;
+            // 체크박스 상태 변경 후 카드 스타일 업데이트
+            const card = checkbox.closest('.checkbox-card');
+            if (card) card.classList.remove('checked');
+        }
+    }
+
+    function copyResult() {
+        const name = document.getElementById('name').value || '(UNKNOWN)';
+        const industry = document.getElementById('industry').value || '(UNKNOWN)';
+        const levelEl = document.getElementById('level');
+        const levelText = levelEl.options[levelEl.selectedIndex]?.innerText.split('(')[0].trim() || '(NONE)';
+        const coreMessage = document.getElementById('coreMessage').value || '(UNKNOWN)';
+        const style = document.getElementById('style').value || '(UNKNOWN)';
+        const concepts = document.getElementById('concepts').value;
+        const total = document.getElementById('totalPrice').innerText;
+        const opts = [];
+        for (let i = 1; i <= 5; i++) {
+            if (document.getElementById(`opt${i}`).checked) {
+                opts.push(PRICES[`OPT${i}_NAME`].split('(')[0].trim());
+            }
+        }
+        const optText = opts.length > 0 ? opts.join(', ') : 'NONE';
+        if (SCRIPT_URL) {
+            const params = new URLSearchParams();
+            params.append('name', name);
+            params.append('industry', industry);
+            params.append('level', levelText);
+            params.append('concepts', concepts);
+            params.append('options', optText);
+            params.append('total', total);
+            fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: params })
+            .then(() => console.log("✅ DATA SAVED"))
+            .catch(e => console.error("❌ ERROR:", e));
+        }
+        const clipboardText = `[로고 견적서]\n\n- 의뢰인: ${name}\n- 업종: ${industry}\n- 핵심 메시지: ${coreMessage}\n- 스타일: ${style}\n- 로고 타입: ${levelText}\n- 시안 개수: ${concepts}개\n- 추가 옵션: ${optText}\n\n💰 총 예상 견적: ${total}\n\n위 내용으로 문의드립니다.`;
+        navigator.clipboard.writeText(clipboardText).then(() => {
+            document.getElementById('resultModal').classList.add('visible');
+        }).catch(err => {
+            alert('COPY FAILED.');
+        });
+    }
+
+    // 🎨 테마 변경 함수
+    function applyTheme(theme) {
+        const root = document.documentElement;
+        let primaryColor = '#00f2ff'; // 기본값
+
+        if (theme === '2') { // NEON (GREEN)
+            primaryColor = '#00ff00';
+            root.style.setProperty('--accent-color', primaryColor);
+            root.style.setProperty('--primary-gradient', 'linear-gradient(135deg, #00ff00, #ccff00)');
+        } else if (theme === '3') { // CYBER (RED)
+            primaryColor = '#ff0055';
+            root.style.setProperty('--accent-color', primaryColor);
+            root.style.setProperty('--primary-gradient', 'linear-gradient(135deg, #ff0055, #ff5500)');
+        } else { // 1: AURORA (DEFAULT)
+            primaryColor = '#00f2ff';
+            root.style.setProperty('--accent-color', primaryColor);
+            root.style.setProperty('--primary-gradient', 'linear-gradient(135deg, #7928ca, #ff0080)');
+        }
+        
+        // 픽커 색상도 테마에 맞춰 업데이트
+        const picker = document.getElementById('brandColor');
+        if(picker) picker.value = primaryColor;
+    }
+
+    function updateBrandColor(val) {
+        document.documentElement.style.setProperty('--accent-color', val);
+        document.documentElement.style.setProperty('--glow-shadow', `0 0 20px ${val}4D`); // 30% opacity
+    }
+
+    window.addEventListener('load', () => {
+        loadDataFromSheet();
+        calculateTotal();
+    });
+</script>
+
+</body>
+</html>
